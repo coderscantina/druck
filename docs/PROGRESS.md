@@ -52,7 +52,7 @@ Variable font weights and italics were added on 2026-10-07 at the owner's reques
 - [ ] 25: No syntax to learn. Built and checked on `agentic-beta`. Stays unchecked until the book details are driven by keys on a single file, see the [note](#milestone-25-note).
 - [ ] 26: Editing passes, with Codex. Built and checked with real turns on both CLIs on `agentic-beta`. Stays unchecked until a whole-book run on the owner's book, which was held to a demo book for cost, see the [note](#milestone-26-note).
 - [x] 27: Typesetter. Built and checked with real turns on both CLIs on `agentic-beta`, on a copy of the owner's book with the list cut to 20 of its 243 warnings, see the [note](#milestone-27-note).
-- [ ] 28: Beta polish. All three waves built on `beta-polish` and reviewed; waits on the soak and the owner's hand tests.
+- [ ] 28: Beta polish. All three waves built, reviewed, and merged into `main`; waits on the soak and the owner's hand tests.
 - [ ] 22: Writer beta, the gate for a first public release, after 24 to 28.
 - [ ] 23: Desktop 1.0, replacing 17.
 
@@ -102,7 +102,7 @@ Everything only a person can do or decide, most important first. Run the app wit
 
 ### Beta polish note
 
-On 2026-11-23 the owner settled the beta in an interview, see [the decision](DECISIONS.md#2026-11-23-beta-polish), and milestone [28](milestones/28-beta-polish.md) holds the work. All three waves are built on branch `beta-polish`, pushed, not merged into `main`. The choices are in the "Beta polish" decisions of 2026-11-23: engine layout, engine pipeline, writing surface, agent and typesetter, shell, updates, error log, wave 2 follow-ups, release acceptance, and accessibility and surfaces.
+On 2026-11-23 the owner settled the beta in an interview, see [the decision](DECISIONS.md#2026-11-23-beta-polish), and milestone [28](milestones/28-beta-polish.md) holds the work. All three waves were built on branch `beta-polish` and fast-forwarded into `main` on 2026-11-26; the branch is deleted locally. The choices are in the "Beta polish" decisions of 2026-11-23: engine layout, engine pipeline, writing surface, agent and typesetter, shell, updates, error log, wave 2 follow-ups, release acceptance, and accessibility and surfaces.
 
 - **Wave 1:** every listed defect, engine and desktop, in five worktrees.
 - **Wave 2:** Sparkle 2.10.1 fetched and pinned by the packaging script and loaded by path, with "Check for updates…" in the app menu and the palette; `CFBundleVersion` is the commit count; `release.yml` signs, notarizes, and publishes the DMG, and replaces a signed `appcast.xml` on the fixed `appcast` release. Panics and shown errors go to `druck.log`; "Report a problem…" opens an issue with the versions only and shows the log in the Finder. The app reads the layout's contents depth and page titles, and a table's placement is a typesetter fix.
@@ -129,7 +129,7 @@ Open: a real mouse and drag in the Binder, a bibliography page on screen, and mo
 
 ### Region editing note
 
-On 2026-11-19, on branch `region-editing`, marks, region edges, malformed regions, and front matter were reworked after a council review, see [the decision](DECISIONS.md#2026-11-19-marks-and-region-edges). Checks: `cargo test -p druck-desktop` (896 passed), `cargo clippy -p druck-desktop --all-targets --no-deps -- -D warnings`, and `cargo fmt --all --check`, all clean. Key runs in a debug build with `DRUCK_GATE=2`, keys by PID, comparing the file after each step: marks, typing and undo at a mark, edits across a fence, Remove line, Select All, pasted regions, and Left and redo beside hidden fence lines.
+On 2026-11-19, on branch `region-editing` (since merged into `main`), marks, region edges, malformed regions, and front matter were reworked after a council review, see [the decision](DECISIONS.md#2026-11-19-marks-and-region-edges). Checks: `cargo test -p druck-desktop` (896 passed), `cargo clippy -p druck-desktop --all-targets --no-deps -- -D warnings`, and `cargo fmt --all --check`, all clean. Key runs in a debug build with `DRUCK_GATE=2`, keys by PID, comparing the file after each step: marks, typing and undo at a mark, edits across a fence, Remove line, Select All, pasted regions, and Left and redo beside hidden fence lines.
 
 Not verified: a real mouse on a mark's grip, Remove line, and the second column's grip; a real input method; light appearance and German captures; Linux and Windows. The council's last scores, 7 from Opus and 7 from Sol, came before the final fixes, so 9 of 10 is not confirmed. Next: a closing council round, then the owner's hand test.
 
