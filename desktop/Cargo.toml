@@ -14,7 +14,7 @@ measure = []
 clap = { version = "4.6.7", features = ["derive"] }
 druck = { path = "..", default-features = false, features = ["editor"] }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.151"
+serde_json = "1.0.157"
 # Weekly snapshots of Zed's gpui crates, pinned exactly because any snapshot may change the API.
 # 0.3.11 is zed@f816e1f.
 gpui = { package = "gpui-pre", version = "=0.3.11" }
@@ -26,16 +26,16 @@ unicode-segmentation = "1.13.3"
 # the image crate that gpui uses, already in the lockfile through krilla and gpui.
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 resvg = { version = "0.47", default-features = false, features = ["text", "raster-images"] }
-skrifa = "0.42"
+skrifa = "0.50"
 # Persistence: the folder watcher and the diffs under its three-way merge. notify is CC0-1.0, similar Apache-2.0.
 futures = { version = "0.3", default-features = false, features = ["std", "async-await"] }
-notify = "8.2"
+notify = "9.0"
 similar = { version = "3.2", default-features = false, features = ["std"] }
 # Versions: reading a repo and committing without Git installed. Switching, merging, pushing, and pulling call the
 # installed `git`, see versions/git_cli.rs. MIT or Apache-2.0.
-gix = { version = "0.90", default-features = false, features = ["sha1", "status", "index", "revision", "attributes"] }
+gix = { version = "0.91", default-features = false, features = ["sha1", "status", "index", "revision", "attributes"] }
 # Dates in the author's time zone. Already in the lockfile through gix. MIT or Unlicense.
-jiff = { version = "0.2", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"] }
+jiff = { version = "1.1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # renamex_np, so an autosave cannot overwrite a file another program wrote a moment before.

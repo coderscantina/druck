@@ -41,15 +41,15 @@ clap = { version = "4.6.7", features = ["derive"], optional = true }
 flate2 = { version = "1.1.10", default-features = false, features = ["rust_backend"] }
 fontdb = "0.23.0"
 hypher = { version = "0.1.8", default-features = false, features = ["alloc", "english", "german"] }
-jiff = "0.2.39"
+jiff = "1.1.0"
 krilla = "0.8.2"
 krilla-svg = "0.8.1"
 png = "0.18.1"
 pulldown-cmark = { version = "0.13.4", default-features = false }
 rustybuzz = "0.20.1"
 serde = { version = "1.0.229", features = ["derive"] }
-serde-saphyr = "1.3.0"
-serde_json = "1.0.151"
+serde-saphyr = "3.0.0"
+serde_json = "1.0.157"
 serde_path_to_error = "0.1.20"
 syntect = { version = "5.3.0", default-features = false, features = ["parsing", "regex-fancy"] }
 two-face = { version = "0.5.2", default-features = false, features = ["syntect-fancy"] }
@@ -58,7 +58,7 @@ usvg = { version = "0.47", default-features = false, features = ["text"] }
 zune-jpeg = "0.5.15"
 
 [dev-dependencies]
-jsonschema = { version = "0.58.6", default-features = false }
+jsonschema = { version = "0.65.0", default-features = false }
 
 # Smaller release binaries (11.9 MB to 8.2 MB measured on macOS) at the cost of a
 # longer release build. Sample PDFs are byte-identical to the default profile.

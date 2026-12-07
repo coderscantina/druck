@@ -382,7 +382,10 @@ impl Repo {
             (true, Some(git)) => self.write_signed(git, tree, &parents, message)?,
             _ => self.repo.commit("HEAD", message, tree, parents)?.detach(),
         };
-        index.write(gix::index::write::Options::default())?;
+        index.write(
+            gix::index::write::Options::default(),
+            self.repo.refs.shared_repository_permissions,
+        )?;
         for name in MERGE_FILES {
             fs::remove_file(self.repo.path().join(name)).ok();
         }

@@ -28,7 +28,7 @@ pub fn path() -> Option<&'static Path> {
 }
 
 fn stamp() -> String {
-    jiff::Zoned::now().strftime("%Y-%m-%d %H:%M:%S %:z").to_string()
+    jiff::ZonedDateTime::now().strftime("%Y-%m-%d %H:%M:%S %:z").to_string()
 }
 
 /// Appends one line, stamped with the local time. A message of several lines becomes one. A log that cannot be written

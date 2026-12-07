@@ -103,9 +103,10 @@ pub struct Watcher {
 impl Watcher {
     /// Starts watching. `root` is the project's folder, or a single file's. `signal` runs on the watcher's thread.
     pub fn start(root: &Path, project: bool, signal: impl Fn(Signal) + Send + 'static) -> notify::Result<Self> {
+        let real_root = fs::canonicalize(root)?;
         let scope = Arc::new(Mutex::new(Scope {
             root: root.to_owned(),
-            real_root: fs::canonicalize(root)?,
+            real_root: real_root.clone(),
             project,
             files: HashMap::new(),
             resources: HashSet::new(),
@@ -129,8 +130,9 @@ impl Watcher {
                 }
             }
         })?;
+        // Events carry the path as registered, and `Scope` matches real paths.
         if project {
-            inner.watch(root, RecursiveMode::Recursive)?;
+            inner.watch(&real_root, RecursiveMode::Recursive)?;
         }
         Ok(Self {
             inner,

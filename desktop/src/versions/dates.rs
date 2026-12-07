@@ -55,7 +55,7 @@ pub fn short(seconds: i64, now_seconds: i64) -> String {
     let at = |seconds: i64| {
         Timestamp::from_second(seconds)
             .unwrap_or_default()
-            .to_zoned(zone.clone())
+            .to_zoned_datetime(zone.clone())
     };
     let (then, now) = (at(seconds), at(now_seconds));
     if then.date() == now.date() {
@@ -77,7 +77,7 @@ pub fn long(seconds: i64, now_seconds: i64) -> String {
     let at = |seconds: i64| {
         Timestamp::from_second(seconds)
             .unwrap_or_default()
-            .to_zoned(zone.clone())
+            .to_zoned_datetime(zone.clone())
     };
     let (then, now) = (at(seconds), at(now_seconds));
     let clock = format!("{:02}:{:02}", then.hour(), then.minute());
